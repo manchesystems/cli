@@ -1,43 +1,41 @@
+![Manche CLI](assets/banner.svg)
+
 # Manche CLI
 
-> Terminal-first dependency engineering workflows.
+The CLI processes local JSON snapshots with a pinned, vendored copy of Manche Core. Output is JSON on stdout; errors go to stderr with nonzero exit status.
 
-**Manche Systems** · Understand What Connects.
+## Commands
 
-## Overview
+```sh
+node src/index.mjs inspect examples/snapshot.json
+node src/index.mjs impact examples/snapshot.json 0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 2
+node src/index.mjs diff examples/snapshot.json examples/snapshot.json
+node src/index.mjs inspect examples/snapshot.json > report.json
+```
 
-Manche Systems is designing dependency intelligence infrastructure for Robinhood Chain. This repository defines the scope of the CLI component within the proposed Manche Dependency Protocol (MDP).
+No RPC calls or transactions are performed.
 
-## Development status
+## Development
 
-Design specification / initial repository setup. Implementation, integration tests and production deployment are not established by this document. No working package, API endpoint or deployed contract is claimed here.
+Node.js 22+. No external packages.
 
-## Scope
+```sh
+git clone https://github.com/manchesystems/cli.git
+cd cli
+npm test
+```
 
-- Inspect contracts and query dependency graphs
-- Compare structural snapshots and request compatibility checks
-- Export machine-readable results for CI workflows
+## Layout
 
-## Engineering plan
+- `src/`: entrypoint and implementation
+- `vendor/`: pinned Core implementation and license
+- `examples/`: synthetic snapshot fixture
+- `test/`: unit tests
 
-- [ ] Define command syntax and exit codes.
-- [ ] Build local fixture-backed commands.
-- [ ] Integrate SDK and document supported capabilities.
+## Status
 
-**Proposed stack:** TypeScript (proposed).
+Local experimental baseline; production Robinhood Chain integration is planned, not established.
 
-## Design principles
+[Architecture](https://github.com/manchesystems/docs) · [Ecosystem](https://github.com/manchesystems) · [Website](https://manchesystems.pro) · [X](https://x.com/MancheSystemsHQ)
 
-- Preserve chain and block provenance; distinguish observations from inference.
-- Report missing data and unsupported capabilities rather than inventing results.
-- Keep interfaces versioned and testable; do not treat analysis as a guarantee of security.
-
-## Ecosystem
-
-[core](https://github.com/manchesystems/core) · [graph](https://github.com/manchesystems/graph) · [signal](https://github.com/manchesystems/signal) · [web](https://github.com/manchesystems/web) · [lab](https://github.com/manchesystems/lab) · [contracts](https://github.com/manchesystems/contracts) · [sdk](https://github.com/manchesystems/sdk) · [cli](https://github.com/manchesystems/cli) · [mcp](https://github.com/manchesystems/mcp) · [indexer](https://github.com/manchesystems/indexer)
-
-## Project
-
-[GitHub](https://github.com/manchesystems) · [X](https://x.com/MancheSystemsHQ)
-
-License terms are defined by applicable repository license files and third-party notices. Brand assets are not automatically licensed for reuse.
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)
